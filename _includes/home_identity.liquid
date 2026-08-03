@@ -5,4 +5,5 @@
     {{ site.title }}
   {% endif %}
 </h1>
-<p class="desc">{{ page.subtitle }}</p>
+{% assign identity_page = site.pages | where: 'permalink', '/' | first %}
+<p class="desc">{{ identity_page.subtitle }}</p>

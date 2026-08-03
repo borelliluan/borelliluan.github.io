@@ -3,11 +3,7 @@
   {% if page.permalink == '/' or page.permalink == '/research/' or page.permalink == '/teaching/' %}
     {% assign compact_desktop_header = true %}
     <div class="compact-desktop-header container">
-      {% if page.permalink == '/' %}
-        {% include home_identity.liquid %}
-      {% else %}
-        <h1 class="post-title compact-header-title">{{ page.title }}</h1>
-      {% endif %}
+      {% include home_identity.liquid %}
   {% endif %}
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
