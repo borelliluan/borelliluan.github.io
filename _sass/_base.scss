@@ -281,7 +281,7 @@ ul.task-list input[type="checkbox"] {
       "subtitle navigation";
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 2rem;
-    row-gap: 0;
+    row-gap: 0.125rem;
     align-items: baseline;
     padding-top: 3rem;
     padding-bottom: 0.75rem;
@@ -335,6 +335,17 @@ ul.task-list input[type="checkbox"] {
   body.compact-header-page > .container[role="main"] {
     margin-top: 1.5rem !important;
     padding-top: 0;
+  }
+
+  body.research-page > .container[role="main"],
+  body.research-page .publications {
+    margin-top: 0 !important;
+  }
+
+  body.research-page .publications > h2.bibliography:first-child {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 1rem;
   }
 }
 
@@ -776,11 +787,6 @@ footer.sticky-bottom {
     padding-top: 1rem;
     margin-top: 2rem;
     text-align: right;
-  }
-
-  > h2.bibliography:first-child {
-    border-top: 0;
-    padding-top: 0;
   }
 
   ol.bibliography {
