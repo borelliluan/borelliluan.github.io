@@ -1,7 +1,13 @@
 <header>
-  {% if page.permalink == '/' %}
-    <div class="home-desktop-header container">
-      {% include home_identity.liquid %}
+  {% assign compact_desktop_header = false %}
+  {% if page.permalink == '/' or page.permalink == '/research/' or page.permalink == '/teaching/' %}
+    {% assign compact_desktop_header = true %}
+    <div class="compact-desktop-header container">
+      {% if page.permalink == '/' %}
+        {% include home_identity.liquid %}
+      {% else %}
+        <h1 class="post-title compact-header-title">{{ page.title }}</h1>
+      {% endif %}
   {% endif %}
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
@@ -136,7 +142,7 @@
       </div>
     </div>
   </nav>
-  {% if page.permalink == '/' %}
+  {% if compact_desktop_header %}
     </div>
   {% endif %}
   {% if site.enable_progressbar %}

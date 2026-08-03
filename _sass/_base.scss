@@ -2,6 +2,8 @@
  * Styles for the base elements of the theme.
  ******************************************************************************/
 
+$compact-page-title-size: 1.1875rem;
+
 // Typography
 
 body {
@@ -251,12 +253,12 @@ ul.task-list input[type="checkbox"] {
 
 // Navbar customization
 
-.home-desktop-header {
+.compact-desktop-header {
   display: contents;
 }
 
-.home-desktop-header > .home-name,
-.home-desktop-header > .desc {
+.compact-desktop-header > .compact-header-title,
+.compact-desktop-header > .desc {
   display: none;
 }
 
@@ -268,11 +270,11 @@ ul.task-list input[type="checkbox"] {
 }
 
 @media (min-width: 992px) {
-  body.home-page.fixed-top-nav {
+  body.compact-header-page.fixed-top-nav {
     padding-top: 0;
   }
 
-  .home-desktop-header {
+  .compact-desktop-header {
     display: grid;
     grid-template-areas:
       "title navigation"
@@ -283,20 +285,20 @@ ul.task-list input[type="checkbox"] {
     padding-top: 3rem;
   }
 
-  .home-desktop-header > .home-name {
+  .compact-desktop-header > .compact-header-title {
     display: block;
     grid-area: title;
     margin: 0;
   }
 
-  .home-desktop-header > .desc {
+  .compact-desktop-header > .desc {
     display: block;
     grid-area: subtitle;
     margin-top: 0;
     margin-bottom: 0;
   }
 
-  .home-desktop-header > #navbar {
+  .compact-desktop-header > #navbar {
     position: static;
     grid-area: navigation;
     padding: 0;
@@ -305,23 +307,27 @@ ul.task-list input[type="checkbox"] {
     opacity: 1;
   }
 
-  .home-desktop-header > #navbar .container {
+  .compact-desktop-header > #navbar .container {
     width: auto;
     max-width: none;
     padding: 0;
     justify-content: flex-end;
   }
 
-  .home-desktop-header > #navbar #navbarNav {
+  .compact-desktop-header > #navbar .navbar-brand {
+    display: none;
+  }
+
+  .compact-desktop-header > #navbar #navbarNav {
     flex-basis: auto;
     flex-grow: 0;
   }
 
-  body.home-page .post > .post-header {
+  body.compact-header-page .post > .post-header {
     display: none;
   }
 
-  body.home-page > .container[role="main"] {
+  body.compact-header-page > .container[role="main"] {
     margin-top: 1.5rem !important;
     padding-top: 0;
   }
@@ -623,8 +629,8 @@ footer.sticky-bottom {
   }
 }
 
-.home-name {
-  font-size: 1.1875rem;
+.compact-header-title {
+  font-size: $compact-page-title-size;
   font-weight: 700;
   margin-bottom: 0;
 }
@@ -761,6 +767,7 @@ footer.sticky-bottom {
   h2.bibliography {
     color: var(--global-divider-color);
     border-top: 1px solid var(--global-divider-color);
+    font-size: $compact-page-title-size;
     padding-top: 1rem;
     margin-top: 2rem;
     text-align: right;
