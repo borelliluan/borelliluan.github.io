@@ -288,7 +288,7 @@ ul.task-list input[type="checkbox"] {
   .home-desktop-header > .desc {
     display: block;
     grid-area: subtitle;
-    margin-top: 0.5rem;
+    margin-top: 0;
     margin-bottom: 0;
   }
 
@@ -622,6 +622,7 @@ footer.sticky-bottom {
 .home-name {
   font-size: 1.1875rem;
   font-weight: 700;
+  margin-bottom: 0;
 }
 
 .post-list {
