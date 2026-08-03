@@ -6,6 +6,12 @@ module Jekyll
       require 'digest/md5'
       require 'pathname'
 
+      @directory_digest_cache = {}
+
+      class << self
+        attr_reader :directory_digest_cache
+      end
+
       attr_accessor :file_name, :directory
 
       def initialize(file_name:, directory: nil)
@@ -14,14 +20,23 @@ module Jekyll
       end
 
       def digest!
-        [file_name, '?', Digest::MD5.hexdigest(file_contents)].join
+        digest = is_directory? ? directory_digest : Digest::MD5.hexdigest(file_content)
+        [file_name, '?', digest].join
       end
 
       private
 
-      def directory_files_content
+      def directory_digest
         target_path = File.join(directory, '**', '*')
-        Dir[target_path].map{|f| File.read(f) unless File.directory?(f) }.join
+        files = Dir[target_path].reject { |file| File.directory?(file) }.sort
+        signature = files.map { |file| [file, File.size(file), File.mtime(file).to_f] }
+        cached = self.class.directory_digest_cache[directory]
+
+        return cached[:digest] if cached && cached[:signature] == signature
+
+        digest = Digest::MD5.hexdigest(files.map { |file| File.binread(file) }.join)
+        self.class.directory_digest_cache[directory] = { signature: signature, digest: digest }
+        digest
       end
 
       def file_content
@@ -29,12 +44,8 @@ module Jekyll
         File.read(local_file_name)
       end
 
-      def file_contents
-        is_directory? ? file_content : directory_files_content
-      end
-
       def is_directory?
-        directory.nil?
+        !directory.nil?
       end
     end
 
@@ -43,7 +54,7 @@ module Jekyll
     end
 
     def bust_css_cache(file_name)
-      CacheDigester.new(file_name: file_name, directory: 'assets/_sass').digest!
+      CacheDigester.new(file_name: file_name, directory: '_sass').digest!
     end
   end
 end
