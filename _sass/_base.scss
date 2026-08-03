@@ -278,22 +278,27 @@ ul.task-list input[type="checkbox"] {
     display: grid;
     grid-template-areas:
       "title navigation"
-      "subtitle subtitle";
+      "subtitle navigation";
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 2rem;
+    row-gap: 0;
     align-items: baseline;
     padding-top: 3rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--global-divider-color);
   }
 
   .compact-desktop-header > .compact-header-title {
     display: block;
     grid-area: title;
+    line-height: 1.1;
     margin: 0;
   }
 
   .compact-desktop-header > .desc {
     display: block;
     grid-area: subtitle;
+    line-height: 1.1;
     margin-top: 0;
     margin-bottom: 0;
   }
@@ -771,6 +776,11 @@ footer.sticky-bottom {
     padding-top: 1rem;
     margin-top: 2rem;
     text-align: right;
+  }
+
+  > h2.bibliography:first-child {
+    border-top: 0;
+    padding-top: 0;
   }
 
   ol.bibliography {
