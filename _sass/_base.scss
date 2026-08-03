@@ -3,6 +3,7 @@
  ******************************************************************************/
 
 $compact-page-title-size: 1.1875rem;
+$page-edge-spacing: 3rem;
 
 // Typography
 
@@ -283,7 +284,7 @@ ul.task-list input[type="checkbox"] {
     column-gap: 2rem;
     row-gap: 0.125rem;
     align-items: baseline;
-    padding-top: 3rem;
+    padding-top: $page-edge-spacing;
     padding-bottom: 0.75rem;
     border-bottom: 1px solid var(--global-divider-color);
   }
@@ -534,6 +535,12 @@ ul.task-list input[type="checkbox"] {
 }
 
 // Footer
+.page-end-footer {
+  border-top: 1px solid var(--global-divider-color);
+  margin-top: $page-edge-spacing;
+  margin-bottom: $page-edge-spacing;
+}
+
 footer.fixed-bottom {
   background-color: var(--global-footer-bg-color);
   font-size: 0.75rem;
