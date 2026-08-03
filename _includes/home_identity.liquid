@@ -1,0 +1,8 @@
+<h1 class="post-title home-name">
+  {% if site.title == 'blank' %}
+    {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
+  {% else %}
+    {{ site.title }}
+  {% endif %}
+</h1>
+<p class="desc">{{ page.subtitle }}</p>
