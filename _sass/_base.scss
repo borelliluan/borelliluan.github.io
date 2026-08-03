@@ -42,12 +42,14 @@ table {
 a,
 table.table a {
   color: var(--global-theme-color);
-  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
-  text-decoration-thickness: 0.5px;
+  text-decoration: none;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     color: var(--global-theme-color);
     text-decoration: underline;
+    text-decoration-thickness: 0.5px;
+    text-underline-offset: 0.15em;
   }
 
   &:hover:after :not(.nav-item.dropdown) {
