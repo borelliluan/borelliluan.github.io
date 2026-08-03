@@ -42,6 +42,7 @@ table {
 a,
 table.table a {
   color: var(--global-theme-color);
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
   text-decoration-thickness: 0.5px;
 
   &:hover {
