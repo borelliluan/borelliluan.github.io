@@ -254,6 +254,42 @@ ul.task-list input[type="checkbox"] {
   opacity: 0.95;
 }
 
+@media (min-width: 992px) {
+  body.home-page.fixed-top-nav {
+    padding-top: 0;
+  }
+
+  body.home-page > header {
+    height: 0;
+  }
+
+  body.home-page #navbar {
+    position: absolute;
+    top: 2rem;
+    right: 0;
+    left: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+
+  body.home-page #navbar .container {
+    justify-content: flex-end;
+  }
+
+  body.home-page #navbarNav {
+    flex-basis: auto;
+    flex-grow: 0;
+  }
+
+  body.home-page > .container[role="main"] {
+    margin-top: 0 !important;
+    padding-top: 2.5rem;
+  }
+}
+
 .navbar .dropdown-menu {
   background-color: var(--global-bg-color);
   border: 1px solid var(--global-divider-color);
