@@ -1,9 +1,11 @@
 <h1 class="post-title home-name compact-header-title">
-  {% if site.title == 'blank' %}
-    {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
-  {% else %}
-    {{ site.title }}
-  {% endif %}
+  <a class="identity-home-link" href="{{ '/' | relative_url }}">
+    {% if site.title == 'blank' %}
+      {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
+    {% else %}
+      {{ site.title }}
+    {% endif %}
+  </a>
 </h1>
 {% assign identity_page = site.pages | where: 'permalink', '/' | first %}
 <p class="desc">{{ identity_page.subtitle }}</p>
