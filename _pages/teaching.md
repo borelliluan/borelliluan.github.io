@@ -7,11 +7,32 @@ nav: true
 nav_order: 2
 ---
 
-**Statistics II**. 2024. Teaching Assistant for Professor Marcelo J. Moreira @ FGV EPGE.
+<dl class="teaching-list">
+  <dt>2026</dt>
+  <dd>
+    <p><strong>Econometrics</strong> (Undergraduate, <em>honors</em>). Graduate Student Instructor for Professor Michael Jansson @ UC Berkeley.</p>
+  </dd>
 
-*Problem Set Solutions*. \[[1](https://www.luanborelli.com/assets/pdf/ps1_2024.pdf)] \[[2](https://www.luanborelli.com/assets/pdf/ps2_2024.pdf)] \[[3](https://www.luanborelli.com/assets/pdf/ps3_2024.pdf)] \[[4](https://www.luanborelli.com/assets/pdf/ps4_2024.pdf)]. *TA Notes*. \[[Refresher notes on linear algebra and multivariate statistics](https://www.luanborelli.com/assets/pdf/ta_notes.pdf)].
-
-
-**Statistics II**. 2023. Teaching Assistant for Professor Marcelo J. Moreira @ FGV EPGE.
-
-*Problem Set Solutions*. \[[1](https://www.luanborelli.com/assets/pdf/ps1_2023.pdf)] \[[2](https://www.luanborelli.com/assets/pdf/ps2_2023.pdf)] \[[3](https://www.luanborelli.com/assets/pdf/ps3_2023.pdf)] \[[4](https://www.luanborelli.com/assets/pdf/ps4_2023.pdf)].
+  {% for year in (2023..2024) reversed %}
+  <dt>{{ year }}</dt>
+  <dd>
+    <p><strong>Econometrics</strong> (Graduate). Teaching Assistant for Professor Marcelo J. Moreira @ FGV EPGE.</p>
+    <div class="teaching-materials">
+      <span>
+        <em>Problem Set Solutions</em>
+        <span class="solution-links">
+          {% for n in (1..4) %}
+            <a href="https://www.luanborelli.com/assets/pdf/ps{{ n }}_{{ year }}.pdf" aria-label="{{ year }} problem set {{ n }} solutions">{{ n }}</a>{% unless forloop.last %} &middot;{% endunless %}
+          {% endfor %}
+        </span>
+      </span>
+      {% if year == 2024 %}
+      <span>
+        <em>Handouts</em>
+        <a href="https://www.luanborelli.com/assets/pdf/ta_notes.pdf">Linear Algebra and Multivariate Statistics</a>
+      </span>
+      {% endif %}
+    </div>
+  </dd>
+  {% endfor %}
+</dl>

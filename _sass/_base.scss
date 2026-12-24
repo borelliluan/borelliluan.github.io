@@ -609,6 +609,60 @@ footer.sticky-bottom {
   }
 }
 
+// Teaching
+
+.teaching-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1.75rem 1.25rem;
+
+  dt {
+    color: var(--global-text-color);
+    opacity: 0.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd,
+  p {
+    margin: 0;
+  }
+
+  @media (min-width: $max-content-width) {
+    p {
+      letter-spacing: -0.022em;
+    }
+  }
+
+  @media (max-width: 575px) {
+    display: block;
+
+    dd + dt {
+      margin-top: 1.5rem;
+    }
+  }
+}
+
+.teaching-materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.3rem;
+  font-size: 15px;
+
+  em {
+    margin-right: 0.35em;
+  }
+
+  .solution-links {
+    white-space: nowrap;
+
+    a {
+      padding: 0.2em;
+    }
+  }
+}
+
 // CV
 
 .cv {
