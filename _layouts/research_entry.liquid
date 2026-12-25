@@ -1,0 +1,69 @@
+---
+---
+<article id="{{ entry.key }}" class="research-item">
+  <div class="research-heading">
+    <h3>{{ entry.title }}</h3>
+    {% if entry.year %}
+      <time datetime="{{ entry.year }}">{{ entry.year }}</time>
+    {% endif %}
+  </div>
+  {% assign coauthors = '' | split: ',' %}
+  {% for author in entry.author_array %}
+    {% if author.first == site.first_name and author.last == site.last_name %}{% continue %}{% endif %}
+    {% assign name = author.first | append: ' ' | append: author.last | strip %}
+    {% assign coauthors = coauthors | push: name %}
+  {% endfor %}
+  {% if coauthors.size > 0 %}
+    <div>with {{ coauthors | array_to_sentence_string }}</div>
+  {% endif %}
+  {% unless entry.journal == 'Working Paper' or entry.journal == 'Work in Progress' %}
+    <div><em>{{ entry.journal }}</em></div>
+  {% endunless %}
+  {% if entry.note %}
+    <div class="research-note">{{ entry.note | markdownify }}</div>
+  {% endif %}
+
+  <div class="research-links">
+    {% if entry.abstract %}
+      <button type="button" data-toggle="collapse" data-target="#{{ entry.key }}-abstract"
+              aria-expanded="false" aria-controls="{{ entry.key }}-abstract">Abstract</button>
+    {% endif %}
+    {% if entry.arxiv %}
+      <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>
+    {% endif %}
+    {% if entry.html %}
+      <a href="{{ entry.html }}">{% if entry.other_writing %}Article{% else %}Published Version{% endif %}</a>
+    {% endif %}
+    {% if entry.pdf %}
+      {% assign file_url = entry.pdf %}
+      {% unless file_url contains '://' %}
+        {% assign file_url = file_url | prepend: '/assets/pdf/' | relative_url %}
+      {% endunless %}
+      <a href="{{ file_url }}">{% if entry.pdf contains '.jpeg' %}Clipping{% else %}PDF{% endif %}</a>
+    {% endif %}
+    {% if entry.voxeu %}
+      <a href="{{ entry.voxeu }}" aria-label="VoxEU column">VoxEU</a>
+    {% endif %}
+    {% if entry.award %}
+      <button type="button" data-toggle="collapse" data-target="#{{ entry.key }}-info"
+              aria-expanded="false" aria-controls="{{ entry.key }}-info">Info</button>
+    {% endif %}
+    {% if site.enable_publication_badges.google_scholar and entry.google_scholar_id %}
+      {% capture citations %}{% google_scholar_citations site.scholar_userid entry.google_scholar_id %}{% endcapture %}
+      <a class="citation-count" title="Google Scholar"
+         href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user={{ site.scholar_userid }}&amp;citation_for_view={{ site.scholar_userid }}:{{ entry.google_scholar_id }}">
+        {% if citations == 'N/A' %}Google Scholar{% else %}Cited by {{ citations }}{% endif %}
+      </a>
+    {% endif %}
+  </div>
+  {% if entry.abstract %}
+    <div id="{{ entry.key }}-abstract" class="collapse research-details" data-parent="#{{ entry.key }}">
+      <p class="text-justify">{{ entry.abstract }}</p>
+    </div>
+  {% endif %}
+  {% if entry.award %}
+    <div id="{{ entry.key }}-info" class="collapse research-details" data-parent="#{{ entry.key }}">
+      {{ entry.award | markdownify }}
+    </div>
+  {% endif %}
+</article>

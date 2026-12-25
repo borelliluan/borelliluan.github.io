@@ -179,7 +179,7 @@
       {{ periodical | strip }}
     </div>
     <div class="periodical">
-      {{ entry.note | strip }}
+      {{ entry.note | strip | markdownify | remove: '<p>' | remove: '</p>' }}
     </div>
 
     <!-- Links/Buttons -->
@@ -207,6 +207,9 @@
         {% else %}
           <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">URL</a>
         {% endif %}
+      {% endif %}
+      {% if entry.voxeu %}
+        <a href="{{ entry.voxeu }}" class="btn btn-sm z-depth-0" role="button" aria-label="VoxEU column">VoxEU</a>
       {% endif %}
       {% if entry.pdf %}
         {% if entry.pdf contains '://' %}
